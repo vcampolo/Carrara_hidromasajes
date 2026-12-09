@@ -18,10 +18,7 @@ const SPAS = [
    long:"Planta circular de 195 cm de diámetro: todos quedan mirando al centro, por eso es el preferido para reuniones. Sin esquinas, se integra bien en jardines y espacios de formas orgánicas."},
   {id:"minimalista-195",n:"Minimalista 195",forma:"Cuadrado",l:195,a:195,h:62,imgs:["spa-minimalista195-1","spa-minimalista-1","spa-minimalista-2"],
    p:"Cuadrado de perfil bajo y líneas limpias. Presencia sin ocupar de más.",
-   long:"Mismas medidas en planta que el Tango 195, con un perfil más bajo de 62 cm. Pensado para interiores, galerías y proyectos donde el spa tiene que acompañar la arquitectura sin dominarla."},
-  {id:"studio",n:"Studio",forma:"Rectangular",l:183,a:160,h:50,imgs:["spa-studio-3","spa-studio-1","spa-studio-2"],b:"El más compacto",
-   p:"El más compacto y el único rectangular. Para terrazas chicas o espacios reducidos.",
-   long:"El spa para cuando el lugar es el límite. Su planta de 183 × 160 cm entra en balcones, terrazas de departamento y patios chicos, con hidromasaje completo."}
+   long:"Mismas medidas en planta que el Tango 195, con un perfil más bajo de 62 cm. Pensado para interiores, galerías y proyectos donde el spa tiene que acompañar la arquitectura sin dominarla."}
 ];
 const BANERAS = [
   {id:"minimalista",n:"Minimalista",img:"banera-minimalista",b:"Más vendida",p:"Diseño recto, perfil bajo y bordes limpios. La más elegida para reformas contemporáneas.",s:["170×70","170×75","170×80","178×80","178×90","178×120","183×130"]},
@@ -70,14 +67,14 @@ function quizResult(s) {
   return `<img src="${A(s.imgs[0])}" alt="Spa ${s.n}"><div class="bd"><div class="eyebrow">Te recomendamos</div><h3>${s.n}</h3><div class="mono" style="color:var(--accent)">${dims(s)}</div><p class="muted">${s.p}</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px"><a class="btn btn-primary btn-sm" href="spa-${s.id}.html">Ver ficha</a>${priceBtn("Spa " + s.n, dims(s))}</div></div>`;
 }
 function recommend(L, G, P) {
-  const sc = {studio:0,"minimalista-195":0,"tango-195":0,"fiesta-195":0,"tango-225":0};
-  if (L === "chico") sc.studio += 4, sc["minimalista-195"] += 1;
+  const sc = {"minimalista-195":0,"tango-195":0,"fiesta-195":0,"tango-225":0};
+  if (L === "chico") sc["minimalista-195"] += 4, sc["tango-195"] += 1;
   if (L === "deck") sc["tango-225"] += 2, sc["fiesta-195"] += 2, sc["tango-195"] += 2;
-  if (L === "interior") sc["minimalista-195"] += 3, sc.studio += 1;
-  if (G === 2) sc.studio += 2, sc["minimalista-195"] += 1;
+  if (L === "interior") sc["minimalista-195"] += 3;
+  if (G === 2) sc["minimalista-195"] += 2;
   if (G === 4) sc["tango-195"] += 2, sc["fiesta-195"] += 2, sc["minimalista-195"] += 1;
   if (G === 6) sc["tango-225"] += 4, sc["fiesta-195"] += 1;
-  if (P === "espacio") sc.studio += 3;
+  if (P === "espacio") sc["minimalista-195"] += 3;
   if (P === "prof") sc["tango-225"] += 3, sc["tango-195"] += 2;
   if (P === "social") sc["fiesta-195"] += 3;
   if (P === "diseno") sc["minimalista-195"] += 3;

@@ -98,7 +98,7 @@ const QUIZ = `<section class="block" id="elegir"><div class="wrap">
  <form class="quiz" id="quiz">
   <div class="qs">
    <fieldset><legend>¿Dónde va a estar?</legend><div class="opts">
-    <input type="radio" name="lugar" id="l1" value="chico" checked><label for="l1">Balcón o terraza chica</label>
+    <input type="radio" name="lugar" id="l1" value="chico" checked><label for="l1">Terraza o patio chico</label>
     <input type="radio" name="lugar" id="l2" value="deck"><label for="l2">Deck, jardín o terraza amplia</label>
     <input type="radio" name="lugar" id="l3" value="interior"><label for="l3">Interior o galería</label></div></fieldset>
    <fieldset><legend>¿Cuántos lo van a usar a la vez?</legend><div class="opts">
@@ -115,7 +115,7 @@ const QUIZ = `<section class="block" id="elegir"><div class="wrap">
  </form></div></section>`;
 
 const COMPARE = `<section class="block" id="comparar"><div class="wrap">
- <div class="sec-head"><div><div class="eyebrow">Comparador</div><h2>Los cinco spas, lado a lado.</h2></div><p>Forma, medidas y superficie de cada modelo, para que veas cuál entra en tu espacio.</p></div>
+ <div class="sec-head"><div><div class="eyebrow">Comparador</div><h2>Los cuatro spas, lado a lado.</h2></div><p>Forma, medidas y superficie de cada modelo, para que veas cuál entra en tu espacio.</p></div>
  <div class="cmp-wrap"><table class="cmp"><thead><tr><th></th>${SPAS.map(s => `<th><a href="spa-${s.id}.html"><img src="${A(s.imgs[0])}" alt="" loading="lazy"></a>${s.n}</th>`).join("")}</tr></thead><tbody>
   <tr><th>Forma</th>${SPAS.map(s => `<td>${s.forma}</td>`).join("")}</tr>
   <tr><th>Planta</th>${SPAS.map(s => `<td>${plan(s)} cm</td>`).join("")}</tr>
@@ -200,14 +200,14 @@ pages.push({ file: "index.html", nav: "", title: "Carrara Hidromasajes | Spas, b
  <section class="block"><div class="wrap">
   <div class="sec-head"><div><div class="eyebrow">Nuestras líneas</div><h2>Tres líneas, todas fabricadas en Plátanos.</h2></div><p>Del spa para la terraza al receptáculo para un edificio entero.</p></div>
   <div class="lines">
-   <a class="line-card" href="spas.html"><img src="${A("spa-tango225-1")}" alt="" loading="lazy"><div class="tx"><span class="n">5 MODELOS</span><h3>Spas</h3><p>De 183 × 160 a 225 × 225 cm. Interior y exterior.</p></div></a>
+   <a class="line-card" href="spas.html"><img src="${A("spa-tango225-1")}" alt="" loading="lazy"><div class="tx"><span class="n">4 MODELOS</span><h3>Spas</h3><p>De 195 × 195 a 225 × 225 cm. Interior y exterior.</p></div></a>
    <a class="line-card" href="baneras.html"><img src="${A("banera-duo")}" alt="" loading="lazy"><div class="tx"><span class="n">12 FAMILIAS</span><h3>Bañeras</h3><p>Más de 30 medidas, con o sin hidromasaje.</p></div></a>
    <a class="line-card" href="receptaculos.html"><img src="${A("product-shower")}" alt="" loading="lazy"><div class="tx"><span class="n">7 MEDIDAS</span><h3>Receptáculos</h3><p>Antideslizantes de serie, de 78 × 78 a 150 × 80 cm.</p></div></a>
   </div></div></section>
  <section class="block" style="padding-top:0"><div class="wrap">
   <div class="sec-head"><div><div class="eyebrow">Pensado para</div><h2>Empezá por lo que necesitás.</h2></div></div>
   <div class="uses">
-   <a class="use" href="spa-studio.html"><img src="${A("spa-studio-1")}" alt="" loading="lazy"><div><b>Terrazas y balcones</b><span>Hidromasaje completo en 183 × 160 cm.</span><em>Spa Studio →</em></div></a>
+   <a class="use" href="spa-minimalista-195.html"><img src="${A("spa-minimalista195-1")}" alt="" loading="lazy"><div><b>Interiores y galerías</b><span>Perfil bajo de 62 cm, se integra a la arquitectura.</span><em>Spa Minimalista 195 →</em></div></a>
    <a class="use" href="spa-fiesta-195.html"><img src="${A("spa-redondo-1")}" alt="" loading="lazy"><div><b>Reuniones con amigos</b><span>Planta circular: todos mirando al centro.</span><em>Spa Fiesta 195 →</em></div></a>
    <a class="use" href="spa-tango-225.html"><img src="${A("spa-tango225-1")}" alt="" loading="lazy"><div><b>Inmersión total</b><span>90 cm de profundidad, para 5 o 6 personas.</span><em>Spa Tango 225 →</em></div></a>
    <a class="use" href="personalizar.html?m=banera-minimalista"><img src="${A("banera-minimalista")}" alt="" loading="lazy"><div><b>Reforma de baño</b><span>Armá tu Minimalista con los opcionales que quieras.</span><em>Personalizar →</em></div></a>
@@ -227,9 +227,9 @@ const alojBtn = cls => `<a class="btn ${cls}" target="_blank" rel="noopener" hre
 
 const SPA_HEAD = `<div class="page-head"><div class="wrap"><nav class="crumbs" aria-label="Ruta"><a href="index.html">Inicio</a> / Spas</nav>
  <h1>Spas y jacuzzis de hidromasaje, para exterior e interior</h1>
- <p>Fabricamos spas de hidromasaje desde 1992 en Plátanos, provincia de Buenos Aires. Cinco modelos, de 183 × 160 a 225 × 225 cm, en acrílico sanitario reforzado con fibra de vidrio y termoformado en una sola pieza. Todos son monofásicos: no necesitás instalación trifásica. Lo que muchos buscan como jacuzzi, nosotros lo fabricamos y lo probamos en planta antes de que salga.</p>
+ <p>Fabricamos spas de hidromasaje desde 1992 en Plátanos, provincia de Buenos Aires. Cuatro modelos, de 195 × 195 a 225 × 225 cm, en acrílico sanitario reforzado con fibra de vidrio y termoformado en una sola pieza. Todos son monofásicos: no necesitás instalación trifásica. Lo que muchos buscan como jacuzzi, nosotros lo fabricamos y lo probamos en planta antes de que salga.</p>
  <div class="ctas spa-ctas"><a class="btn btn-wa" target="_blank" rel="noopener" href="${esc(wa(WA_SPAS))}">${WA_ICON} Escribinos por WhatsApp</a>${telBtn("btn-ghost")}</div>
- <div class="facts"><span class="chip">5 modelos</span><span class="chip">Exterior e interior</span><span class="chip">Monofásicos</span><span class="chip">Envío a todo el país</span></div></div></div>`;
+ <div class="facts"><span class="chip">4 modelos</span><span class="chip">Exterior e interior</span><span class="chip">Monofásicos</span><span class="chip">Envío a todo el país</span></div></div></div>`;
 
 const TRUST = `<div class="trust"><div class="wrap">
  <div><b>Desde 1992</b><span>34 años fabricando en la misma planta.</span></div>
@@ -271,15 +271,15 @@ const SPA_CTA = `<section class="cta-band"><div class="wrap"><div><h2>¿Cuál es
  <div class="ctas"><a class="btn btn-wa" target="_blank" rel="noopener" href="${esc(wa(WA_SPAS))}">${WA_ICON} Escribinos por WhatsApp</a>${telBtn("btn-ghost")}${alojBtn("btn-ghost")}</div></div></section>`;
 
 pages.push({ file: "spas.html", nav: "spas.html", title: "Spas y jacuzzis de hidromasaje | Carrara, fábrica desde 1992",
-  description: "Spas y jacuzzis de exterior e interior, fabricados en Plátanos desde 1992. 5 modelos, monofásicos, garantía de 5 años en el casco. Envío a todo el país.",
+  description: "Spas y jacuzzis de exterior e interior, fabricados en Plátanos desde 1992. 4 modelos, monofásicos, garantía de 5 años en el casco. Envío a todo el país.",
   image: "assets/spa-tango225-1.webp",
   ld: [crumbsLd([["Inicio", ""], ["Spas", "spas.html"]]), SPA_FAQ_LD],
   body: `${SPA_HEAD}${TRUST}
  <section class="block" style="padding-top:40px"><div class="wrap">
-  <div class="sec-head"><div><div class="eyebrow">Los modelos</div><h2>Cinco spas, del más compacto al más grande.</h2></div><p><b>Tango 225</b> (225 × 225 × 90 cm), el más grande, para 5 o 6 personas. <b>Tango 195</b> (195 × 195 × 75), cuadrado y profundo, para patio o terraza. <b>Fiesta 195</b> (Ø 195 × 75), circular, para que todos queden mirándose. <b>Minimalista 195</b> (195 × 195 × 62), líneas rectas y menos profundidad. <b>Studio</b> (183 × 160 × 50), el más compacto, para espacios chicos.</p></div>
+  <div class="sec-head"><div><div class="eyebrow">Los modelos</div><h2>Cuatro spas, de 195 a 225 cm.</h2></div><p><b>Tango 225</b> (225 × 225 × 90 cm), el más grande, para 5 o 6 personas. <b>Tango 195</b> (195 × 195 × 75), cuadrado y profundo, para patio o terraza. <b>Fiesta 195</b> (Ø 195 × 75), circular, para que todos queden mirándose. <b>Minimalista 195</b> (195 × 195 × 62), líneas rectas y el perfil más bajo, para interiores y galerías.</p></div>
   <div class="toolbar" id="spa-filter" role="group" aria-label="Filtrar por forma">
-   <button class="chipf" type="button" data-f="all" aria-pressed="true">Todos</button><button class="chipf" type="button" data-f="Cuadrado" aria-pressed="false">Cuadrados</button><button class="chipf" type="button" data-f="Circular" aria-pressed="false">Circular</button><button class="chipf" type="button" data-f="Rectangular" aria-pressed="false">Rectangular</button>
-   <a class="link" href="#comparar" style="margin-left:auto">Comparar los 5 →</a></div>
+   <button class="chipf" type="button" data-f="all" aria-pressed="true">Todos</button><button class="chipf" type="button" data-f="Cuadrado" aria-pressed="false">Cuadrados</button><button class="chipf" type="button" data-f="Circular" aria-pressed="false">Circular</button>
+   <a class="link" href="#comparar" style="margin-left:auto">Comparar los 4 →</a></div>
   <div class="grid" id="spa-grid">${SPAS.map(spaCard).join("")}</div>
   <p class="note" style="margin-top:22px;max-width:80ch">En todos los modelos, la cantidad de jets se define según lo que pidas. Opcionales: calefactor y control de temperatura, cromoterapia LED, cabecera y apoyabrazos, faldón y revestimiento perimetral, cubierta térmica, colores y terminaciones.</p></div></section>
  ${QUIZ}${COMPARE}${TECH}${SPA_BUY}${SPA_ALOJ}${SPA_FAQ}${SPA_CTA}` });

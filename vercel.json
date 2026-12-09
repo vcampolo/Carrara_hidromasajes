@@ -39,6 +39,11 @@
       "source": "/recursos.html",
       "destination": "/contacto.html",
       "permanent": true
+    },
+    {
+      "source": "/spa-studio.html",
+      "destination": "/spas.html",
+      "permanent": true
     }
   ],
   "headers": [
