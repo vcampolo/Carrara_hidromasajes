@@ -53,7 +53,7 @@ const parse = s => { if (s.startsWith("Ø")) { const d = +s.slice(1); return [d,
 const priceBtn = (label, sub) => `<a class="add" target="_blank" rel="noopener" href="${esc(wa(`Hola! Quiero precio de: ${label}${sub ? " (" + sub + ")" : ""}`))}">Pedir precio</a>`;
 
 function spaCard(s) {
-  return `<article class="card"><a class="ph" href="spa-${s.id}.html">${s.b ? `<span class="badge">${s.b}</span>` : ""}<img src="${A(s.imgs[0])}" alt="Spa ${s.n} Carrara" loading="lazy" width="800" height="600"><img class="alt" src="${A(s.imgs[1])}" alt="" loading="lazy"></a>
+  return `<article class="card"><a class="ph" href="spa-${s.id}.html">${s.b ? `<span class="badge">${s.b}</span>` : ""}<img src="${A(s.imgs[0])}" alt="Spa de hidromasaje ${s.n} de Carrara" loading="lazy" width="800" height="600"><img class="alt" src="${A(s.imgs[1])}" alt="" loading="lazy"></a>
   <div class="bd"><h3 class="h4"><a href="spa-${s.id}.html">${s.n}</a></h3><p>${s.p}</p>
   <div class="specs"><div><span>Planta</span><b>${s.round ? "Ø " + s.l : s.l + "×" + s.a}</b></div><div><span>Prof.</span><b>${s.h} cm</b></div><div><span>Forma</span><b>${s.forma}</b></div></div>
   <div class="act"><a class="link" href="spa-${s.id}.html">Ver ficha →</a>${priceBtn("Spa " + s.n, dims(s))}</div></div></article>`;

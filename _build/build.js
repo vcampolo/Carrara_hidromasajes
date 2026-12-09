@@ -125,15 +125,16 @@ const COMPARE = `<section class="block" id="comparar"><div class="wrap">
  </tbody></table></div></div></section>`;
 
 const TECH = `<section class="block tech"><div class="wrap tech-grid">
- <div><div class="eyebrow">Nuestro diferencial</div><h2>Una sola pieza. Ninguna unión.</h2>
-  <p>Nuestro horno de termoformado mide 4 × 4 metros, de los pocos de ese tamaño en el país. Eso nos permite formar la cuba completa del spa en una sola lámina de acrílico, sin uniones ni pegados. Después armamos el hidromasaje en la misma planta.</p>
+ <div><div class="eyebrow">Nuestro diferencial</div><h2>Termoformado en una sola pieza.</h2>
+  <p>La cuba de cada spa sale de una sola placa de acrílico, formada en nuestro horno de termoformado de 4 × 4 m, uno de los pocos de ese tamaño en el país. Después se refuerza con fibra de vidrio, se arma el hidromasaje y se prueba en la misma planta.</p>
+  <p>Tenemos matricería propia: el spa número 1 y el número 200 salen iguales. Y como lo hacemos acá, el service también lo hacemos nosotros, no un proveedor a 11.000 km.</p>
   <dl><div><dt>4×4 m</dt><dd>Horno propio</dd></div><div><dt>1</dt><dd>Pieza por cuba</dd></div><div><dt>5 años</dt><dd>Garantía de fábrica</dd></div></dl></div>
  <svg class="oven" viewBox="0 0 520 380" role="img" aria-label="Esquema: la cuba del Tango 225 entra completa en el horno de 4 por 4 metros">
   <rect x="40" y="20" width="340" height="340" fill="none" stroke="var(--band-accent)" stroke-width="2"/>
   <text class="t" x="48" y="44">Horno de termoformado</text><text x="48" y="62">400 × 400 cm</text>
   <rect x="97" y="77" width="226" height="226" rx="10" fill="color-mix(in srgb,var(--band-accent) 18%,transparent)" stroke="var(--band-fg)" stroke-width="1.5"/>
   <rect x="127" y="107" width="166" height="166" rx="40" fill="none" stroke="var(--band-fg)" stroke-opacity=".5" stroke-dasharray="4 4"/>
-  <text class="t" x="210" y="186" text-anchor="middle">Tango 225</text><text x="210" y="204" text-anchor="middle">1 lámina · 0 uniones</text>
+  <text class="t" x="210" y="186" text-anchor="middle">Tango 225</text><text x="210" y="204" text-anchor="middle">1 sola pieza</text>
   <line x1="97" x2="323" y1="320" y2="320" stroke="var(--band-muted)"/><line x1="97" x2="97" y1="314" y2="326" stroke="var(--band-muted)"/><line x1="323" x2="323" y1="314" y2="326" stroke="var(--band-muted)"/>
   <text x="210" y="342" text-anchor="middle">225 cm</text>
   <line x1="400" x2="400" y1="20" y2="360" stroke="var(--band-muted)"/><line x1="394" x2="406" y1="20" y2="20" stroke="var(--band-muted)"/><line x1="394" x2="406" y1="360" y2="360" stroke="var(--band-muted)"/>
@@ -215,17 +216,73 @@ pages.push({ file: "index.html", nav: "", title: "Carrara Hidromasajes | Spas, b
   </div></div></section>
  ${TECH}${PRO}${FAQ}${CTA}` });
 
-pages.push({ file: "spas.html", nav: "spas.html", title: "Spas de hidromasaje | Carrara Hidromasajes",
-  description: "Cinco spas de hidromasaje de acrílico termoformado fabricados en Plátanos: Tango 225, Tango 195, Fiesta 195, Minimalista 195 y Studio. Cuba de una pieza.",
+/* ---------- Spas: bloques propios ---------- */
+const TEL = "+541135894707";
+const TEL_TXT = "11 3589-4707";
+const TEL_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>`;
+const WA_SPAS = "Hola, vi los spas en la web y quiero consultar";
+const WA_ALOJ = "Hola, tengo un alojamiento y quiero una propuesta de spas";
+const telBtn = cls => `<a class="btn ${cls}" href="tel:${TEL}">${TEL_ICON} Llamanos: ${TEL_TXT}</a>`;
+const alojBtn = cls => `<a class="btn ${cls}" target="_blank" rel="noopener" href="${esc(wa(WA_ALOJ))}">Pedí propuesta para tu complejo</a>`;
+
+const SPA_HEAD = `<div class="page-head"><div class="wrap"><nav class="crumbs" aria-label="Ruta"><a href="index.html">Inicio</a> / Spas</nav>
+ <h1>Spas y jacuzzis de hidromasaje, para exterior e interior</h1>
+ <p>Fabricamos spas de hidromasaje desde 1992 en Plátanos, provincia de Buenos Aires. Cinco modelos, de 183 × 160 a 225 × 225 cm, en acrílico sanitario reforzado con fibra de vidrio y termoformado en una sola pieza. Todos son monofásicos: no necesitás instalación trifásica. Lo que muchos buscan como jacuzzi, nosotros lo fabricamos y lo probamos en planta antes de que salga.</p>
+ <div class="ctas spa-ctas"><a class="btn btn-wa" target="_blank" rel="noopener" href="${esc(wa(WA_SPAS))}">${WA_ICON} Escribinos por WhatsApp</a>${telBtn("btn-ghost")}</div>
+ <div class="facts"><span class="chip">5 modelos</span><span class="chip">Exterior e interior</span><span class="chip">Monofásicos</span><span class="chip">Envío a todo el país</span></div></div></div>`;
+
+const TRUST = `<div class="trust"><div class="wrap">
+ <div><b>Desde 1992</b><span>34 años fabricando en la misma planta.</span></div>
+ <div><b>Garantía de fábrica</b><span>5 años el casco de acrílico y 1 año la bomba.</span></div>
+ <div><b>Una semana de fabricación</b><span>Desde que confirmás el pedido.</span></div>
+ <div><b>Logística propia</b><span>Envío a todo el país.</span></div>
+</div></div>`;
+
+const SPA_BUY = `<section class="block pro" id="comprar"><div class="wrap">
+ <div class="sec-head"><div><div class="eyebrow">Cómo se compra</div><h2>Cómo comprar tu spa</h2></div><p><b>Formas de pago:</b> contado o transferencia. Si querés pagar con tarjeta en cuotas, consultanos las opciones vigentes.</p></div>
+ <div class="steps" style="margin-top:20px">
+  <div class="step"><span class="k">Paso 1</span><p><b>Elegís el modelo y los opcionales.</b> Si tenés dudas, te asesoramos por WhatsApp con las medidas del lugar.</p></div>
+  <div class="step"><span class="k">Paso 2</span><p><b>Confirmás el pedido.</b> Se fabrica en una semana.</p></div>
+  <div class="step"><span class="k">Paso 3</span><p><b>Lo enviamos con logística propia</b> a tu casa, a la obra o a tu complejo, en cualquier punto del país. También podés retirarlo en planta con turno.</p></div>
+ </div></div></section>`;
+
+const SPA_ALOJ = `<section class="block" id="alojamientos"><div class="wrap aloj">
+ <div><div class="eyebrow">Cabañas · Hoteles · Glampings</div><h2 class="h2">Spas para cabañas, hoteles y glampings</h2></div>
+ <div><p>Un spa en cada unidad cambia cómo se elige un alojamiento, sobre todo fuera de temporada. Fabricamos para complejos turísticos con propuesta por lote, envío con logística propia y service directo de fábrica: si algo falla en plena temporada, lo resuelve el que lo hizo.</p>
+  <p>Contanos cuántas unidades tenés y en qué localidad, y te armamos la propuesta.</p>
+  <div class="ctas" style="margin-top:22px">${alojBtn("btn-primary")}</div></div>
+</div></section>`;
+
+const SPA_FAQS = [
+  ["¿Cuál es la diferencia entre un spa y un jacuzzi?", "Ninguna en la práctica. \"Jacuzzi\" es una marca que quedó como nombre genérico. Lo que fabricamos es un spa de hidromasaje: una cuba de acrílico con jets, bomba y, si lo pedís, calefactor."],
+  ["¿Se puede instalar al aire libre?", "Sí. Todos los modelos se pueden instalar en exterior o en interior. Para exterior recomendamos sumar la cubierta térmica, que conserva el calor del agua y la protege."],
+  ["¿Qué instalación eléctrica necesito?", "Todos los spas son monofásicos: no hace falta trifásica. Te pasamos el requerimiento exacto según el equipo que elijas, para que tu electricista prepare el circuito."],
+  ["¿Sobre qué base va?", "Sobre una superficie firme y nivelada: una platea de hormigón, una losa o un deck preparado para el peso con agua y personas. Si nos mandás fotos del lugar, te decimos si sirve."],
+  ["¿Cuánto tarda?", "Una semana de fabricación desde que confirmás el pedido. El envío depende de la distancia; te lo decimos al cotizar."],
+  ["¿Qué cubre la garantía?", "5 años el casco de acrílico y 1 año la bomba. Como somos fabricantes, el service lo hacemos nosotros."],
+  ["¿Hacen envíos al interior?", "Sí, a todo el país, con logística propia."],
+  ["¿Cuánto cuesta?", "Depende del modelo y los opcionales. Escribinos por WhatsApp y te pasamos el precio en el día."]
+];
+const SPA_FAQ = `<section class="block" id="preguntas"><div class="wrap faq"><div><div class="eyebrow">Preguntas frecuentes</div><h2 class="h2">Preguntas frecuentes sobre spas</h2><p class="muted" style="margin-top:14px">¿No está tu pregunta? Escribinos por WhatsApp.</p></div>
+ <div>${SPA_FAQS.map(([q, a], i) => `<details${i === 0 ? " open" : ""}><summary>${q}</summary><p>${a}</p></details>`).join("")}</div></div></section>`;
+const SPA_FAQ_LD = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: SPA_FAQS.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };
+
+const SPA_CTA = `<section class="cta-band"><div class="wrap"><div><h2>¿Cuál es el tuyo?</h2><p>Contanos dónde lo vas a poner y para cuántas personas, y te decimos qué modelo te conviene. Respondemos en el día.</p></div>
+ <div class="ctas"><a class="btn btn-wa" target="_blank" rel="noopener" href="${esc(wa(WA_SPAS))}">${WA_ICON} Escribinos por WhatsApp</a>${telBtn("btn-ghost")}${alojBtn("btn-ghost")}</div></div></section>`;
+
+pages.push({ file: "spas.html", nav: "spas.html", title: "Spas y jacuzzis de hidromasaje | Carrara, fábrica desde 1992",
+  description: "Spas y jacuzzis de exterior e interior, fabricados en Plátanos desde 1992. 5 modelos, monofásicos, garantía de 5 años en el casco. Envío a todo el país.",
   image: "assets/spa-tango225-1.webp",
-  ld: [crumbsLd([["Inicio", ""], ["Spas", "spas.html"]])],
-  body: `${pageHead("Spas", "Spas de hidromasaje", "Cinco modelos de acrílico termoformado, del más compacto al más amplio. Cuba de una sola pieza e hidromasaje armado en planta.", ["5 modelos", "Cuba de 1 pieza", "Interior / exterior", "5 años de garantía"])}
+  ld: [crumbsLd([["Inicio", ""], ["Spas", "spas.html"]]), SPA_FAQ_LD],
+  body: `${SPA_HEAD}${TRUST}
  <section class="block" style="padding-top:40px"><div class="wrap">
+  <div class="sec-head"><div><div class="eyebrow">Los modelos</div><h2>Cinco spas, del más compacto al más grande.</h2></div><p><b>Tango 225</b> (225 × 225 × 90 cm), el más grande, para 5 o 6 personas. <b>Tango 195</b> (195 × 195 × 75), cuadrado y profundo, para patio o terraza. <b>Fiesta 195</b> (Ø 195 × 75), circular, para que todos queden mirándose. <b>Minimalista 195</b> (195 × 195 × 62), líneas rectas y menos profundidad. <b>Studio</b> (183 × 160 × 50), el más compacto, para espacios chicos.</p></div>
   <div class="toolbar" id="spa-filter" role="group" aria-label="Filtrar por forma">
    <button class="chipf" type="button" data-f="all" aria-pressed="true">Todos</button><button class="chipf" type="button" data-f="Cuadrado" aria-pressed="false">Cuadrados</button><button class="chipf" type="button" data-f="Circular" aria-pressed="false">Circular</button><button class="chipf" type="button" data-f="Rectangular" aria-pressed="false">Rectangular</button>
    <a class="link" href="#comparar" style="margin-left:auto">Comparar los 5 →</a></div>
-  <div class="grid" id="spa-grid">${SPAS.map(spaCard).join("")}</div></div></section>
- ${QUIZ}${COMPARE}${TECH}${CTA}` });
+  <div class="grid" id="spa-grid">${SPAS.map(spaCard).join("")}</div>
+  <p class="note" style="margin-top:22px;max-width:80ch">En todos los modelos, la cantidad de jets se define según lo que pidas. Opcionales: calefactor y control de temperatura, cromoterapia LED, cabecera y apoyabrazos, faldón y revestimiento perimetral, cubierta térmica, colores y terminaciones.</p></div></section>
+ ${QUIZ}${COMPARE}${TECH}${SPA_BUY}${SPA_ALOJ}${SPA_FAQ}${SPA_CTA}` });
 
 SPAS.forEach(s => pages.push({ file: `spa-${s.id}.html`, nav: "spas.html",
   title: `Spa ${s.n} ${plan(s)} cm | Carrara Hidromasajes`,
@@ -238,7 +295,7 @@ SPAS.forEach(s => pages.push({ file: `spa-${s.id}.html`, nav: "spas.html",
  <div class="detail"><div><div class="gal-main"><img id="gal-img" src="${A(s.imgs[0])}" alt="Spa ${s.n} Carrara" width="1200" height="900"></div>
    <div class="thumbs">${s.imgs.map((m, i) => `<button type="button" data-img="${m}" aria-pressed="${i === 0}" aria-label="Foto ${i + 1}"><img src="${A(m)}" alt="" loading="lazy"></button>`).join("")}</div></div>
   <div><div class="eyebrow">Spa · ${s.forma}</div><h1>${s.n}</h1><p class="lead">${s.long}</p>
-   <div class="sheet"><div><span>Planta</span><b>${plan(s)} cm</b></div><div><span>Profundidad</span><b>${s.h} cm</b></div>${s.cap ? `<div><span>Capacidad</span><b>${s.cap}</b></div>` : ""}<div><span>Material</span><b>Acrílico termoformado</b></div><div><span>Cuba</span><b>1 pieza, sin uniones</b></div><div><span>Hidromasaje</span><b>Armado en planta</b></div><div><span>Garantía</span><b>5 años de fábrica</b></div></div>
+   <div class="sheet"><div><span>Planta</span><b>${plan(s)} cm</b></div><div><span>Profundidad</span><b>${s.h} cm</b></div>${s.cap ? `<div><span>Capacidad</span><b>${s.cap}</b></div>` : ""}<div><span>Material</span><b>Acrílico termoformado</b></div><div><span>Cuba</span><b>Termoformada en 1 pieza</b></div><div><span>Hidromasaje</span><b>Armado en planta</b></div><div><span>Garantía</span><b>5 años de fábrica</b></div></div>
    <div class="ctas"><a class="btn btn-primary btn-sm" href="personalizar.html?m=spa-${s.id}">Personalizar este spa</a><a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="${esc(wa(`Hola! Me interesa el spa ${s.n} (${dims(s)}). ¿Me pasan precio y plazo?`))}">${WA_ICON} Pedir precio por WhatsApp</a><a class="btn btn-ghost btn-sm" href="contacto.html?producto=${encodeURIComponent("Spa " + s.n)}">Dejar una consulta</a></div>
    <p class="note" style="margin-top:14px">¿No sabés cuál elegir? <a class="link" href="spas.html#comparar">Compará las medidas de los 5 spas</a>.</p></div></div></div>
  <section class="block" style="padding-top:0"><div class="wrap"><div class="sec-head"><div><div class="eyebrow">Otros modelos</div><h2>Seguí mirando.</h2></div></div><div class="grid">${SPAS.filter(x => x.id !== s.id).slice(0, 3).map(spaCard).join("")}</div></div></section>` }));
