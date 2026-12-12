@@ -12,19 +12,22 @@ const VERSION = Date.now().toString(36);
 const WA_ICON = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.6 14.2c-.2.7-1.4 1.3-2 1.3-.5.1-1.2.1-1.9-.1a17 17 0 0 1-1.7-.6 13.4 13.4 0 0 1-5.1-4.5c-.4-.6-.9-1.5-.9-2.6s.6-1.6.8-1.8c.2-.2.4-.3.6-.3h.4c.1 0 .3 0 .5.4l.7 1.7c.1.1.1.3 0 .4l-.3.4-.3.3c-.1.1-.2.3-.1.5.2.3.7 1.1 1.4 1.8.9.8 1.7 1.1 2 1.2.2.1.4.1.5-.1l.7-.9c.2-.2.3-.2.5-.1l1.6.8c.2.1.4.2.4.3.1.1.1.6-.1 1.2z"/></svg>`;
 
 const BUSINESS = {
-  "@context": "https://schema.org", "@type": "LocalBusiness", name: "Carrara Hidromasajes",
+  "@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "@id": "https://www.carrarahidromasajes.com.ar/#empresa", name: "Carrara Hidromasajes",
   description: "Fabricantes de spas, bañeras, hidromasajes y receptáculos desde 1992.",
-  url: SITE, logo: SITE + "assets/carrara-logo.png", image: SITE + "assets/hero-spa-real.jpg",
+  url: SITE, logo: SITE + "assets/carrara-logo.png", image: SITE + "assets/og-carrara.jpg",
   telephone: "+5491178130958", email: "valentin@carrarahidromasajes.com.ar", foundingDate: "1992", priceRange: "$$",
-  address: { "@type": "PostalAddress", streetAddress: "Av. Nicolás Milazzo 3251, Parque Industrial Plátanos", addressLocality: "Plátanos", addressRegion: "Buenos Aires", addressCountry: "AR" },
-  openingHours: "Mo-Fr 08:00-17:00", areaServed: "AR"
+  address: { "@type": "PostalAddress", streetAddress: "Av. Intendente Nicolás Milazzo 3251, Parque Industrial Plátanos", addressLocality: "Plátanos", addressRegion: "Buenos Aires", postalCode: "B1885", addressCountry: "AR" },
+  contactPoint: [{ "@type": "ContactPoint", telephone: "+5491178130958", contactType: "sales", availableLanguage: "es" }, { "@type": "ContactPoint", telephone: "+541135894707", contactType: "customer service", availableLanguage: "es" }],
+  openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "08:00", closes: "17:00" }],
+  areaServed: { "@type": "Country", name: "Argentina" },
+  knowsAbout: ["spas de hidromasaje", "jacuzzis", "bañeras con hidromasaje", "receptáculos para ducha", "platos de ducha", "acrílico termoformado"]
 };
 const crumbsLd = items => ({ "@context": "https://schema.org", "@type": "BreadcrumbList",
   itemListElement: items.map(([name, url], i) => ({ "@type": "ListItem", position: i + 1, name, item: SITE + url })) });
 
 const NAV = [["spas.html", "Spas"], ["baneras.html", "Bañeras"], ["receptaculos.html", "Receptáculos"], ["personalizar.html", "Personalizá"], ["revendedores.html", "Profesionales"], ["empresa.html", "Fábrica"], ["service.html", "Service"], ["contacto.html", "Contacto"]];
 
-function layout({ file, title, description, image = "assets/hero-spa-real.jpg", nav, body, ld = [], robots }) {
+function layout({ file, title, description, image = "assets/og-carrara.jpg", nav, body, ld = [], robots }) {
   const canonical = SITE + (file === "index.html" ? "" : file);
   const navLinks = NAV.map(([h, t]) => `<a href="${h}"${h === nav ? ' aria-current="page"' : ""}>${t}</a>`).join("");
   return `<!doctype html>
@@ -71,8 +74,8 @@ ${body}
       <p style="margin-top:16px;font-size:15px;max-width:36ch">Spas, bañeras y receptáculos de acrílico termoformado. Fabricamos en Plátanos, Buenos Aires, desde 1992.</p></div>
     <div><h2 class="fh">Productos</h2><a href="spas.html">Spas</a><a href="baneras.html">Bañeras</a><a href="receptaculos.html">Receptáculos</a><a href="personalizar.html">Personalizá tu bañera o spa</a><a href="spas.html#elegir">Ayudame a elegir</a><a href="spas.html#comparar">Comparar spas</a></div>
     <div><h2 class="fh">Empresa</h2><a href="revendedores.html">Profesionales</a><a href="empresa.html">Fábrica</a><a href="service.html">Service técnico</a><a href="contacto.html#preguntas">Preguntas frecuentes</a><a href="contacto.html">Contacto</a></div>
-    <div><h2 class="fh">Planta</h2><a href="contacto.html">Av. Nicolás Milazzo 3251</a><a href="contacto.html">Parque Industrial Plátanos</a><a href="${esc(wa("Hola! Quiero hacer una consulta."))}" target="_blank" rel="noopener">+54 11 7813-0958</a><span class="fsmall">Lunes a viernes, 8 a 17 h</span></div>
-    <div class="legal">© 2026 Carrara Hidromasajes · Fabricación nacional · 5 años de garantía de fábrica</div>
+    <div><h2 class="fh">Planta</h2><a href="contacto.html">Av. Int. Nicolás Milazzo 3251</a><a href="contacto.html">Parque Industrial Plátanos</a><a href="${esc(wa("Hola! Quiero hacer una consulta."))}" target="_blank" rel="noopener">WhatsApp: +54 11 7813-0958</a><a href="tel:+541135894707">Llamadas: 11 3589-4707</a><span class="fsmall">Lunes a viernes, 8 a 17 h</span></div>
+    <div class="legal">© 2026 Carrara Hidromasajes · Fábrica de spas, jacuzzis, bañeras y receptáculos en Plátanos, Berazategui · Envíos a todo el país</div>
   </div>
 </footer>
 <a class="fab" href="${esc(wa("Hola! Quiero hacer una consulta."))}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">${WA_ICON}</a>
@@ -171,7 +174,7 @@ const FAB = `<section class="block"><div class="wrap factory">
 
 const FAQS = [
   ["¿Venden directo de fábrica?", "Sí. Atendemos a particulares y a profesionales: revendedores, distribuidores, estudios de arquitectura, constructoras y hoteles. Cada perfil tiene sus condiciones."],
-  ["¿Qué garantía tienen los productos?", "Todos los productos tienen 5 años de garantía de fábrica. Como fabricamos acá, también sostenemos repuestos y servicio."],
+  ["¿Qué garantía tienen los productos?", "5 años de garantía de fábrica en el casco de acrílico y 1 año en la bomba del hidromasaje. Como fabricamos acá, también sostenemos repuestos y service."],
   ["¿Todas las bañeras pueden llevar hidromasaje?", "Sí. Las 12 familias se fabrican con o sin sistema de hidromasaje incorporado."],
   ["¿Hacen entregas fuera de Buenos Aires?", "Coordinamos la entrega según el destino. Escribinos con tu localidad y te confirmamos plazo y forma de envío."],
   ["¿Qué necesito para pedir una cotización?", "El producto que te interesa, las medidas aproximadas del espacio y, si podés, una foto del lugar. Con eso te respondemos con precio y plazo."],
@@ -187,22 +190,22 @@ const CTA = `<section class="cta-band"><div class="wrap"><div><h2>¿Ya sabés qu
 /* ---------- Páginas ---------- */
 const pages = [];
 
-pages.push({ file: "index.html", nav: "", title: "Carrara Hidromasajes | Spas, bañeras y receptáculos",
-  description: "Spas, bañeras, hidromasajes y receptáculos fabricados en nuestra planta de Plátanos. Carrara Hidromasajes, desde 1992.",
+pages.push({ file: "index.html", nav: "", title: "Carrara Hidromasajes | Fábrica de spas, jacuzzis y bañeras",
+  description: "Fábrica de spas, jacuzzis, bañeras con hidromasaje y receptáculos en Plátanos, Buenos Aires, desde 1992. Venta directa de fábrica y envíos a todo el país.",
   ld: [FAQ_LD],
   body: `<section class="hero"><img src="${A("hero-spa-real")}" alt="Spa Carrara empotrado en deck junto a la pileta" fetchpriority="high" width="1448" height="1086">
   <div class="spec">SPA TANGO 225<br>225 × 225 × 90 CM</div>
-  <div class="wrap"><div class="eyebrow" style="color:#9EE6E8">Fábrica en Plátanos · Desde 1992</div>
-   <h1 style="margin-top:14px">El spa se fabrica acá.</h1>
-   <p>Spas, bañeras y receptáculos de acrílico termoformado, hechos de cero en nuestra planta. Para tu casa, tu local o tu obra.</p>
+  <div class="wrap"><div class="eyebrow" style="color:#9EE6E8">El spa se fabrica acá · Plátanos, desde 1992</div>
+   <h1 style="margin-top:14px">Fábrica de spas, jacuzzis y bañeras de hidromasaje.</h1>
+   <p>Spas, bañeras y receptáculos de acrílico termoformado, hechos de cero en nuestra planta de Plátanos. Directo de fábrica para tu casa, tu local o tu obra, con envíos a todo el país.</p>
    <div class="ctas"><a class="btn btn-primary" href="personalizar.html">Personalizá la tuya</a><a class="btn btn-ghost" href="spas.html#elegir">Ayudame a elegir</a></div></div></section>
  ${QUICK}
  <section class="block"><div class="wrap">
   <div class="sec-head"><div><div class="eyebrow">Nuestras líneas</div><h2>Tres líneas, todas fabricadas en Plátanos.</h2></div><p>Del spa para la terraza al receptáculo para un edificio entero.</p></div>
   <div class="lines">
-   <a class="line-card" href="spas.html"><img src="${A("spa-tango225-1")}" alt="" loading="lazy"><div class="tx"><span class="n">4 MODELOS</span><h3>Spas</h3><p>De 195 × 195 a 225 × 225 cm. Interior y exterior.</p></div></a>
-   <a class="line-card" href="baneras.html"><img src="${A("banera-duo")}" alt="" loading="lazy"><div class="tx"><span class="n">12 FAMILIAS</span><h3>Bañeras</h3><p>Más de 30 medidas, con o sin hidromasaje.</p></div></a>
-   <a class="line-card" href="receptaculos.html"><img src="${A("product-shower")}" alt="" loading="lazy"><div class="tx"><span class="n">7 MEDIDAS</span><h3>Receptáculos</h3><p>Antideslizantes de serie, de 78 × 78 a 150 × 80 cm.</p></div></a>
+   <a class="line-card" href="spas.html"><img src="${A("spa-tango225-1")}" alt="Spa de hidromasaje Tango 225 Carrara" loading="lazy"><div class="tx"><span class="n">4 MODELOS</span><h3>Spas</h3><p>De 195 × 195 a 225 × 225 cm. Interior y exterior.</p></div></a>
+   <a class="line-card" href="baneras.html"><img src="${A("banera-duo")}" alt="Bañera con hidromasaje Duo para dos personas" loading="lazy"><div class="tx"><span class="n">12 FAMILIAS</span><h3>Bañeras</h3><p>Más de 30 medidas, con o sin hidromasaje.</p></div></a>
+   <a class="line-card" href="receptaculos.html"><img src="${A("product-shower")}" alt="Receptáculo para ducha antideslizante Carrara" loading="lazy"><div class="tx"><span class="n">7 MEDIDAS</span><h3>Receptáculos</h3><p>Antideslizantes de serie, de 78 × 78 a 150 × 80 cm.</p></div></a>
   </div></div></section>
  <section class="block" style="padding-top:0"><div class="wrap">
   <div class="sec-head"><div><div class="eyebrow">Pensado para</div><h2>Empezá por lo que necesitás.</h2></div></div>
@@ -284,42 +287,91 @@ pages.push({ file: "spas.html", nav: "spas.html", title: "Spas y jacuzzis de hid
   <p class="note" style="margin-top:22px;max-width:80ch">En todos los modelos, la cantidad de jets se define según lo que pidas. Opcionales: calefactor y control de temperatura, cromoterapia LED, cabecera y apoyabrazos, faldón y revestimiento perimetral, cubierta térmica, colores y terminaciones.</p></div></section>
  ${QUIZ}${COMPARE}${TECH}${SPA_BUY}${SPA_ALOJ}${SPA_FAQ}${SPA_CTA}` });
 
+const modelFaqs = s => [
+  [`¿El spa ${s.n} se puede instalar al aire libre?`, `Sí. El ${s.n} se instala en exterior o en interior: deck, jardín, terraza, galería o un área wellness. Para exterior recomendamos sumar la cubierta térmica, que conserva el calor del agua y la protege.`],
+  [`¿Qué medidas tiene el ${s.n}?`, `${s.round ? "Es circular, de " + s.l + " cm de diámetro" : "Mide " + s.l + " × " + s.a + " cm en planta"} y ${s.h} cm de profundidad. Para empotrarlo en un deck o en el piso, te pasamos la ficha técnica con las medidas de calado.`],
+  [`¿Qué instalación eléctrica necesita?`, `Es monofásico: no hace falta instalación trifásica. Te pasamos el requerimiento exacto según los opcionales que elijas, para que tu electricista prepare el circuito.`],
+  [`¿Cuánto tarda y cómo llega?`, `Se fabrica en una semana desde que confirmás el pedido y lo enviamos con logística propia a cualquier punto del país. También podés retirarlo en planta.`],
+  [`¿Cuánto cuesta el spa ${s.n}?`, `Depende de los opcionales (calefactor, cromoterapia, cubierta, terminación). Escribinos por WhatsApp o llamanos al ${TEL_TXT} y te pasamos el precio en el día.`]
+];
+const modelFaqLd = s => ({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: modelFaqs(s).map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) });
+const modelInfo = s => `<section class="block" style="padding-top:8px"><div class="wrap faq">
+ <div><div class="eyebrow">Ficha completa</div><h2 class="h2">Spa ${s.n}: qué incluye y qué podés sumar</h2>
+  <p class="muted" style="margin-top:14px">La cuba del ${s.n} sale de una sola placa de acrílico sanitario, termoformada en nuestro horno de 4 × 4 m y reforzada con fibra de vidrio. El hidromasaje (jets, bomba y comandos) se arma y se prueba en planta antes del despacho.</p>
+  <p class="muted" style="margin-top:12px"><b>Opcionales:</b> calefactor y control de temperatura, cromoterapia LED, cabecera y apoyabrazos, faldón y revestimiento perimetral, cubierta térmica, colores y terminaciones. La cantidad de jets se define según lo que pidas.</p>
+  <p class="muted" style="margin-top:12px"><b>Garantía:</b> 5 años en el casco de acrílico y 1 año en la bomba. El service lo hacemos nosotros: <a class="link" href="service.html">service técnico de spas</a>.</p>
+  <div class="ctas spa-ctas" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px"><a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="${esc(wa(`Hola! Me interesa el spa ${s.n} (${dims(s)}). ¿Me pasan precio y plazo?`))}">${WA_ICON} Pedir precio</a><a class="btn btn-ghost btn-sm" href="tel:${TEL}">${TEL_ICON} ${TEL_TXT}</a></div></div>
+ <div>${modelFaqs(s).map(([q, a], i) => `<details${i === 0 ? " open" : ""}><summary>${q}</summary><p>${a}</p></details>`).join("")}</div></div></section>`;
+
 SPAS.forEach(s => pages.push({ file: `spa-${s.id}.html`, nav: "spas.html",
-  title: `Spa ${s.n} ${plan(s)} cm | Carrara Hidromasajes`,
-  description: `Spa de hidromasaje ${s.n}: ${dims(s)}, ${s.forma.toLowerCase()}, acrílico termoformado en una sola pieza. Fabricado en Plátanos, Buenos Aires. Pedí precio directo de fábrica.`,
+  title: `Spa ${s.n}, jacuzzi de ${plan(s)} cm | Carrara`,
+  description: `Spa de hidromasaje ${s.n}: ${dims(s)}, ${s.forma.toLowerCase()}, para exterior o interior. Monofásico, termoformado en una sola pieza. Fábrica en Plátanos, envío al país.`,
   image: A(s.imgs[0]),
   ld: [crumbsLd([["Inicio", ""], ["Spas", "spas.html"], [s.n, `spa-${s.id}.html`]]),
     { "@context": "https://schema.org", "@type": "Product", name: "Spa " + s.n, description: s.long, image: s.imgs.map(i => SITE + A(i)),
-      brand: { "@type": "Brand", name: "Carrara Hidromasajes" }, material: "Acrílico termoformado" }],
+      brand: { "@type": "Brand", name: "Carrara Hidromasajes" }, manufacturer: { "@id": SITE + "#empresa" }, material: "Acrílico sanitario termoformado reforzado con fibra de vidrio",
+      width: { "@type": "QuantitativeValue", value: s.l, unitCode: "CMT" }, depth: { "@type": "QuantitativeValue", value: s.a, unitCode: "CMT" }, height: { "@type": "QuantitativeValue", value: s.h, unitCode: "CMT" } },
+    modelFaqLd(s)],
   body: `<div class="wrap"><div class="page-head" style="background:none;border:0;padding-bottom:0"><nav class="crumbs" aria-label="Ruta"><a href="index.html">Inicio</a> / <a href="spas.html">Spas</a> / ${s.n}</nav></div>
  <div class="detail"><div><div class="gal-main"><img id="gal-img" src="${A(s.imgs[0])}" alt="Spa ${s.n} Carrara" width="1200" height="900"></div>
    <div class="thumbs">${s.imgs.map((m, i) => `<button type="button" data-img="${m}" aria-pressed="${i === 0}" aria-label="Foto ${i + 1}"><img src="${A(m)}" alt="" loading="lazy"></button>`).join("")}</div></div>
   <div><div class="eyebrow">Spa · ${s.forma}</div><h1>${s.n}</h1><p class="lead">${s.long}</p>
-   <div class="sheet"><div><span>Planta</span><b>${plan(s)} cm</b></div><div><span>Profundidad</span><b>${s.h} cm</b></div>${s.cap ? `<div><span>Capacidad</span><b>${s.cap}</b></div>` : ""}<div><span>Material</span><b>Acrílico termoformado</b></div><div><span>Cuba</span><b>Termoformada en 1 pieza</b></div><div><span>Hidromasaje</span><b>Armado en planta</b></div><div><span>Garantía</span><b>5 años de fábrica</b></div></div>
+   <div class="sheet"><div><span>Planta</span><b>${plan(s)} cm</b></div><div><span>Profundidad</span><b>${s.h} cm</b></div>${s.cap ? `<div><span>Capacidad</span><b>${s.cap}</b></div>` : ""}<div><span>Material</span><b>Acrílico termoformado</b></div><div><span>Cuba</span><b>Termoformada en 1 pieza</b></div><div><span>Hidromasaje</span><b>Armado en planta</b></div><div><span>Alimentación</span><b>Monofásica</b></div><div><span>Garantía</span><b>5 años casco · 1 año bomba</b></div></div>
    <div class="ctas"><a class="btn btn-primary btn-sm" href="personalizar.html?m=spa-${s.id}">Personalizar este spa</a><a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="${esc(wa(`Hola! Me interesa el spa ${s.n} (${dims(s)}). ¿Me pasan precio y plazo?`))}">${WA_ICON} Pedir precio por WhatsApp</a><a class="btn btn-ghost btn-sm" href="contacto.html?producto=${encodeURIComponent("Spa " + s.n)}">Dejar una consulta</a></div>
-   <p class="note" style="margin-top:14px">¿No sabés cuál elegir? <a class="link" href="spas.html#comparar">Compará las medidas de los 5 spas</a>.</p></div></div></div>
+   <p class="note" style="margin-top:14px">¿No sabés cuál elegir? <a class="link" href="spas.html#comparar">Compará las medidas de los 4 spas</a>.</p></div></div></div>
+ ${modelInfo(s)}
  <section class="block" style="padding-top:0"><div class="wrap"><div class="sec-head"><div><div class="eyebrow">Otros modelos</div><h2>Seguí mirando.</h2></div></div><div class="grid">${SPAS.filter(x => x.id !== s.id).slice(0, 3).map(spaCard).join("")}</div></div></section>` }));
 
+const medidasTxt = list => list.filter(f => f.s.length).map(f => `<li><b>${f.n}:</b> ${f.s.map(x => x.replace("×", " × ")).join(", ")} cm</li>`).join("");
+const BAN_INFO = `<section class="block" style="padding-top:0"><div class="wrap faq">
+ <div><div class="eyebrow">Medidas</div><h2 class="h2">Medidas de bañeras disponibles</h2><p class="muted" style="margin-top:14px">Todas las medidas se fabrican con o sin hidromasaje. Si tu baño tiene una medida distinta, mandanos el plano o una foto con las medidas y te decimos qué modelo entra.</p></div>
+ <div><ul class="medidas">${medidasTxt(BANERAS)}</ul>
+  <p class="muted" style="margin-top:14px"><b>Para baños chicos:</b> Plus 120 × 70 y Arosa 148 × 70. <b>Esquineras:</b> 145 × 145 y 148 × 148. <b>Para dos personas:</b> Duo 180 × 150. <b>Circulares:</b> Bahía Ø 150 y Ø 160. La más vendida es la <b>Minimalista</b>, de líneas rectas, en siete medidas de 170 × 70 a 183 × 130.</p></div></div></section>`;
+const REC_INFO = `<section class="block" style="padding-top:0"><div class="wrap faq">
+ <div><div class="eyebrow">Medidas</div><h2 class="h2">Medidas de receptáculos y platos de ducha</h2><p class="muted" style="margin-top:14px">Siete medidas estándar, cuadradas y rectangulares. Para elegir, medí el hueco de la ducha terminado (con revestimiento) y usá el buscador de arriba.</p></div>
+ <div><ul class="medidas"><li><b>Cuadrados:</b> 78 × 78 y 90 × 90 cm</li><li><b>Rectangulares:</b> 90 × 70, 110 × 70 y 120 × 80 cm</li><li><b>Rectangulares largos:</b> 140 × 70 y 150 × 80 cm</li></ul>
+  <p class="muted" style="margin-top:14px">El <b>90 × 90</b> es el más pedido para baños estándar. Para duchas angostas conviene el 90 × 70 o el 140 × 70; para baños principales y hoteles, el 150 × 80. Todos tienen superficie antideslizante de serie y desagüe centrado, y se fabrican en acrílico en nuestra planta de Plátanos.</p></div></div></section>`;
+const BAN_FAQS = [
+  ["¿Todas las bañeras pueden llevar hidromasaje?", "Sí. Las 12 familias se fabrican con o sin sistema de hidromasaje. El equipo (jets, bomba y comandos) se arma y se prueba en planta."],
+  ["¿Qué bañera entra en un baño chico?", "Las más compactas son la Plus de 120 × 70 y 140 × 70 y la Arosa de 148 × 70. Usá el buscador de arriba con el largo y el ancho disponibles y te marcamos las que entran."],
+  ["¿Tienen bañeras esquineras y para dos personas?", "Sí. Las Esquineras miden 145 × 145 y 148 × 148 cm. Para dos personas está la Duo de 180 × 150 cm, y la Super Plus, la versión más amplia de la familia Plus."],
+  ["¿Hacen envíos?", "Sí, a todo el país. Escribinos con tu localidad y te confirmamos plazo y forma de envío."],
+  ["¿Qué garantía tienen?", "5 años de garantía de fábrica en el casco de acrílico y 1 año en la bomba del hidromasaje. Somos fabricantes, así que también tenemos repuestos y service."],
+  ["¿Cuánto cuesta una bañera con hidromasaje?", "Depende del modelo, la medida y el equipo de hidromasaje. Escribinos por WhatsApp o llamanos y te pasamos el precio directo de fábrica en el día."]
+];
+const REC_FAQS = [
+  ["¿Receptáculo y plato de ducha son lo mismo?", "Sí. Receptáculo, plato de ducha y base de ducha son nombres distintos para la misma pieza: la bandeja que recibe el agua de la ducha y la lleva al desagüe."],
+  ["¿Qué medidas de receptáculo tienen?", "Siete: 78 × 78, 90 × 90, 90 × 70, 110 × 70, 120 × 80, 140 × 70 y 150 × 80 cm."],
+  ["¿Son antideslizantes?", "Sí, todos los modelos tienen superficie antideslizante de serie, sin costo extra. Por eso se usan mucho en hoteles, cabañas y edificios."],
+  ["¿Dónde está el desagüe?", "Centrado en todos los modelos, lo que simplifica la obra y el reemplazo de un plato existente."],
+  ["¿Venden por cantidad para obras u hoteles?", "Sí. Cotizamos por volumen y coordinamos entregas según el avance de obra. Mirá la sección <a class=\"link\" href=\"revendedores.html\">Profesionales</a>."],
+  ["¿Hacen envíos?", "Sí, a todo el país. Escribinos con tu localidad y te confirmamos plazo y forma de envío."]
+];
+const famFaq = (faqs, what) => `<section class="block" id="preguntas"><div class="wrap faq"><div><div class="eyebrow">Preguntas frecuentes</div><h2 class="h2">Preguntas frecuentes sobre ${what}</h2><p class="muted" style="margin-top:14px">¿No está tu pregunta? Escribinos por WhatsApp.</p></div>
+ <div>${faqs.map(([q, a], i) => `<details${i === 0 ? " open" : ""}><summary>${q}</summary><p>${a}</p></details>`).join("")}</div></div></section>`;
+const faqLd = faqs => ({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a.replace(/<[^>]+>/g, "") } })) });
 const famPage = (kind, list) => {
   const isB = kind === "banera";
-  return `${isB ? pageHead("Bañeras", "Bañeras con o sin hidromasaje", "Doce familias de fabricación nacional, desde modelos compactos para baños chicos hasta versiones dobles. Cualquier modelo se fabrica con hidromasaje incorporado.", ["12 familias", "+30 medidas", "Con o sin hidromasaje", "Fabricación nacional"])
-    : pageHead("Receptáculos", "Receptáculos para ducha", "Platos de ducha de diseño limpio e instalación sencilla. Base antideslizante de serie y desagüe centrado en todos los modelos.", ["7 medidas", "Antideslizante de serie", "Desagüe centrado", "Uso residencial y hotelero"])}
+  return `${isB ? pageHead("Bañeras", "Bañeras con hidromasaje, directo de fábrica", "Fabricamos bañeras (o bañaderas) de acrílico desde 1992 en Plátanos: doce familias y más de 30 medidas, desde 120 × 70 cm para baños chicos hasta la Duo de 180 × 150 para dos personas. Cualquier modelo se hace con o sin hidromasaje incorporado.", ["12 familias", "+30 medidas", "Con o sin hidromasaje", "Envíos a todo el país"])
+    : pageHead("Receptáculos", "Receptáculos y platos de ducha de fábrica", "Fabricamos receptáculos para ducha, también llamados platos o bases de ducha, en 7 medidas: de 78 × 78 a 150 × 80 cm. Todos con base antideslizante de serie y desagüe centrado, para casas, reformas, hoteles y obras en serie.", ["7 medidas", "Antideslizante de serie", "Desagüe centrado", "Uso residencial y hotelero"])}
   <section class="block" style="padding-top:40px"><div class="wrap">
    <form class="finder" id="finder" data-kind="${kind}" novalidate><div class="t"><b>¿Qué entra en tu ${isB ? "baño" : "ducha"}?</b><span>Cargá el espacio disponible y marcamos las medidas que entran.</span></div>
     <label class="f" for="fl">Largo disponible (cm)<input id="fl" type="number" inputmode="numeric" min="50" max="300" placeholder="${isB ? "170" : "120"}"></label>
     <label class="f" for="fa">Ancho disponible (cm)<input id="fa" type="number" inputmode="numeric" min="50" max="300" placeholder="80"></label>
     <button class="btn btn-ink" type="button" id="fclear">Ver todo</button></form>
    <p class="note" id="fres" style="margin:-12px 0 20px" aria-live="polite"></p>
-   <div class="grid${isB ? "" : " g4"}" id="fam-grid">${list.map(f => famCard(f, kind, null)).join("")}</div></div></section>${CTA}`;
+   <div class="grid${isB ? "" : " g4"}" id="fam-grid">${list.map(f => famCard(f, kind, null)).join("")}</div>
+   <div class="ctas spa-ctas" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px"><a class="btn btn-wa" target="_blank" rel="noopener" href="${esc(wa(isB ? "Hola, vi las bañeras en la web y quiero consultar" : "Hola, vi los receptáculos en la web y quiero consultar"))}">${WA_ICON} Escribinos por WhatsApp</a>${telBtn("btn-ghost")}</div></div></section>
+  ${isB ? BAN_INFO : REC_INFO}${famFaq(isB ? BAN_FAQS : REC_FAQS, isB ? "bañeras" : "receptáculos")}${CTA}`;
 };
-pages.push({ file: "baneras.html", nav: "baneras.html", title: "Bañeras con hidromasaje | Carrara Hidromasajes",
-  description: "12 familias de bañeras fabricadas en Argentina: Minimalista, Arosa, Plus, Super Plus, Palace, Duo, Carrara, Galana, Esquineros, Mykonos, Bahía e Infinity. Con o sin hidromasaje.",
-  image: "assets/banera-minimalista.webp", ld: [crumbsLd([["Inicio", ""], ["Bañeras", "baneras.html"]])], body: famPage("banera", BANERAS) });
-pages.push({ file: "receptaculos.html", nav: "receptaculos.html", title: "Receptáculos para ducha | Carrara Hidromasajes",
-  description: "Receptáculos para ducha de fabricación nacional. 7 medidas, de 78 × 78 a 150 × 80 cm, todos con base antideslizante y desagüe centrado. Planta en Plátanos, Buenos Aires.",
-  image: "assets/product-shower.webp", ld: [crumbsLd([["Inicio", ""], ["Receptáculos", "receptaculos.html"]])], body: famPage("recept", RECEPT) });
+pages.push({ file: "baneras.html", nav: "baneras.html", title: "Bañeras con hidromasaje de fábrica: 12 modelos | Carrara",
+  description: "Bañeras con y sin hidromasaje fabricadas en Plátanos desde 1992: 12 modelos y +30 medidas, esquineras y para dos. Precio directo de fábrica y envío al país.",
+  image: "assets/banera-minimalista.webp", ld: [crumbsLd([["Inicio", ""], ["Bañeras", "baneras.html"]]), faqLd(BAN_FAQS)], body: famPage("banera", BANERAS) });
+pages.push({ file: "receptaculos.html", nav: "receptaculos.html", title: "Receptáculos y platos de ducha de fábrica | Carrara",
+  description: "Receptáculos y platos de ducha antideslizantes en 7 medidas, de 78 × 78 a 150 × 80 cm, con desagüe centrado. Fábrica en Plátanos, venta directa y envíos al país.",
+  image: "assets/product-shower.webp", ld: [crumbsLd([["Inicio", ""], ["Receptáculos", "receptaculos.html"]]), faqLd(REC_FAQS)], body: famPage("recept", RECEPT) });
 
-pages.push({ file: "personalizar.html", nav: "personalizar.html", title: "Personalizá tu bañera o spa | Carrara Hidromasajes",
+pages.push({ file: "personalizar.html", nav: "personalizar.html", robots: "noindex, follow", title: "Personalizá tu bañera o spa | Carrara Hidromasajes",
   description: "Armá tu bañera o spa Carrara: elegí modelo, medida, hidromasaje, opcionales como apoyacabeza, cascadas o luces, y el color. Pedí el presupuesto directo de fábrica.",
   image: "assets/banera-minimalista.webp", ld: [crumbsLd([["Inicio", ""], ["Personalizá", "personalizar.html"]])],
   body: `${pageHead("Personalizá", "Personalizá tu bañera o spa", "Elegí el modelo, sumá los opcionales que quieras y el color. Te mandamos el presupuesto directo de fábrica por WhatsApp.", ["Fabricado en Plátanos", "Opcionales instalados en planta", "5 años de garantía"])}
@@ -357,14 +409,16 @@ pages.push({ file: "contacto.html", nav: "contacto.html", title: "Contacto | Car
   <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
  </form></div></section>${FAQ}` });
 
-pages.push({ file: "service.html", nav: "service.html", title: "Service técnico de hidromasajes y spas | Carrara Hidromasajes",
-  description: "Pedí service para tu bañera de hidromasaje o spa: reparación, mantenimiento, repuestos e instalación. Atendemos equipos Carrara y de otras marcas.",
+pages.push({ file: "service.html", nav: "service.html", title: "Service y reparación de jacuzzis e hidromasajes | Carrara",
+  description: "Service técnico y reparación de jacuzzis, bañeras de hidromasaje y spas en CABA, GBA y La Plata. Bomba, pérdidas, jets y repuestos. Carrara y otras marcas.",
   image: "assets/service-tecnico.webp", ld: [crumbsLd([["Inicio", ""], ["Service", "service.html"]])],
-  body: `${pageHead("Service", "Service para tu hidromasaje o spa.", "Contanos qué equipo tenés y qué le pasa. Con las medidas, el problema y la zona te confirmamos visita, presupuesto y repuestos.", ["Equipos Carrara y otras marcas", "Repuestos de fábrica", "Desde 1992"])}
+  body: `${pageHead("Service", "Service y reparación de jacuzzis, hidromasajes y spas.", "Contanos qué equipo tenés y qué le pasa. Con las medidas, el problema y la zona te confirmamos visita, presupuesto y repuestos.", ["Equipos Carrara y otras marcas", "Repuestos de fábrica", "Desde 1992"])}
  <section class="block" style="padding-top:24px"><div class="wrap contact">
  <div><img class="svc-img" src="assets/service-tecnico.webp" alt="Técnico de Carrara revisando la bomba y el filtro de un spa" width="1400" height="1050" loading="eager"><h2 style="font-size:28px">Cómo funciona</h2>
   <ol class="svc-steps"><li><b>Completás el formulario.</b> Cuanto más detalle, mejor diagnóstico.</li><li><b>Se abre WhatsApp con tu pedido ya escrito.</b> Lo enviás y, si podés, sumás fotos o un video en el mismo chat.</li><li><b>Te respondemos el mismo día hábil</b> para confirmar cobertura en tu zona.</li><li><b>Coordinamos la visita</b> o te mandamos el repuesto, según el caso.</li></ol>
   <p class="muted" style="margin-top:20px;max-width:44ch">Las fotos o un video del equipo nos ayudan a llevar el repuesto correcto.</p>
+  <h2 style="font-size:22px;margin-top:28px">Qué reparamos</h2>
+  <p class="muted" style="margin-top:10px;max-width:48ch">Bombas que no arrancan, pérdidas de agua, jets sin fuerza, ruidos, equipos que no calientan, luces y comandos, térmica que salta, rajaduras o daños en el acrílico y agua turbia o con olor. Hacemos mantenimiento, cambio de repuestos e instalación de bañeras de hidromasaje, jacuzzis y spas, Carrara y de otras marcas.</p>
   <a class="btn btn-wa" data-noconv style="margin-top:20px" target="_blank" rel="noopener" href="${esc(wa("Hola! Necesito service para mi hidromasaje / spa."))}">${WA_ICON} Pedir service por WhatsApp</a></div>
  <form class="form" id="service-form" data-ok="service-enviado.html" action="https://formspree.io/f/xdarykeq" method="POST">
   <fieldset class="fs"><legend>¿Tu equipo es Carrara? *</legend><div class="opts"><input type="radio" name="marca" required id="ma-0" value="Sí, es Carrara"><label for="ma-0">Sí, es Carrara</label><input type="radio" name="marca" id="ma-1" value="No, es de otra marca"><label for="ma-1">No, es de otra marca</label><input type="radio" name="marca" id="ma-2" value="No sé"><label for="ma-2">No sé</label></div></fieldset>

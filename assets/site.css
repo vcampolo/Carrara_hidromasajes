@@ -392,3 +392,6 @@ fieldset.fs legend{font-size:13px;font-weight:600;padding:0;margin-bottom:8px}
 .aloj p{color:var(--muted);font-size:17px;max-width:60ch;margin-top:0}
 .aloj p+p{margin-top:12px}
 @media (max-width:860px){.aloj{grid-template-columns:1fr;gap:20px}}
+/* SEO: listas de medidas en texto */
+.medidas{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.medidas li{padding:10px 0;border-bottom:1px solid var(--line);font-size:15.5px}

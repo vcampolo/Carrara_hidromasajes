@@ -57,7 +57,7 @@ function spaCard(s) {
 function famCard(f, kind, fit) {
   const label = (kind === "banera" ? "Bañera " : "Receptáculo ") + f.n + (kind === "recept" ? " cm" : "");
   const sizes = f.s.length ? f.s.map(x => `<span class="chip${fit && fit.includes(x) ? " fit" : ""}">${x}</span>`).join("") : `<span class="chip">Consultar medidas</span>`;
-  return `<article class="card${kind === "recept" ? " tall" : ""}"><div class="ph">${f.b ? `<span class="badge">${f.b}</span>` : ""}<img src="${A(f.img)}" alt="${label} Carrara" loading="lazy">${f.alt ? `<img class="alt" src="${A(f.alt)}" alt="" loading="lazy">` : ""}</div>
+  return `<article class="card${kind === "recept" ? " tall" : ""}"><div class="ph">${f.b ? `<span class="badge">${f.b}</span>` : ""}<img src="${A(f.img)}" alt="${label} Carrara" loading="lazy" width="800" height="600">${f.alt ? `<img class="alt" src="${A(f.alt)}" alt="" loading="lazy">` : ""}</div>
   <div class="bd"><h3 class="h4">${kind === "recept" ? f.n + " cm" : f.n}</h3>${f.forma ? `<div class="dim">${f.forma} · antideslizante · desagüe centrado</div>` : `<div class="dim">Con o sin hidromasaje</div>`}<p>${f.p}</p>
   ${kind === "banera" ? `<div class="sizes">${sizes}</div>` : ""}
   <div class="act">${kind === "banera" ? `<a class="link" href="personalizar.html?m=banera-${f.id}">Personalizar →</a>` : ""}${priceBtn(label, kind === "banera" && fit && fit.length ? fit[0] : "")}</div></div></article>`;
